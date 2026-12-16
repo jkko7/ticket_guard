@@ -1,0 +1,22 @@
+﻿測試編號,檔案名稱,使用模型,回應時間(秒),API請求成功,JSON格式合法,有效票券交易圖,圖片分類,風險等級判定,AI信心指數(%),允許履約託管,錯誤訊息
+1,c1.jpg,gemini-3.5-flash-lite,7.218,Yes,Yes,No,無關圖片,無效樣本,100,False,
+2,c2.jpg,gemini-3.5-flash-lite,2.446,Yes,Yes,No,無關圖片,無效樣本,100,False,
+3,c3.jpg,gemini-3.5-flash-lite,14.934,Yes,Yes,No,無關圖片,無效樣本,100,False,
+4,f01.jpg,gemini-3.5-flash-lite,13.445,Yes,Yes,Yes,交易對話紀錄,高風險,95,False,
+5,f02.webp,gemini-3.5-flash-lite,26.182,Yes,Yes,Yes,交易對話紀錄,低風險,90,True,
+6,f03.jpg,gemini-3.5-flash-lite,7.68,Yes,Yes,Yes,購票訂單憑證,低風險,95,True,
+7,fake1.jpg,gemini-3.5-flash-lite,7.999,Yes,Yes,Yes,購票訂單憑證,高風險,98,False,
+8,fake2.jpg,none,28.353,No,No,No,系統異常,系統異常,0,False,"[gemini-3.5-flash-lite] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp; [gemini-3.5-flash] 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu; [gemini-3.5-pro] 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.5-pro is not ; [gemini-2.0-flash] 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-"
+9,fake3.webp,gemini-3.5-flash-lite,7.444,Yes,Yes,Yes,購票訂單憑證,低風險,95,True,
+10,safe_1.jpg,gemini-3.5-flash-lite,12.558,Yes,Yes,Yes,混合截圖,低風險,95,True,
+11,safe_2.jpg,gemini-3.5-flash-lite,24.127,Yes,Yes,Yes,混合截圖,低風險,90,True,
+12,safe_3.jpg,gemini-3.5-flash-lite,17.611,Yes,Yes,Yes,混合截圖,低風險,95,True,
+13,safe_4.jpg,gemini-3.5-flash-lite,25.577,Yes,Yes,Yes,混合截圖,低風險,95,True,
+14,scam_1.jpg,gemini-3.5-flash-lite,4.439,Yes,Yes,Yes,交易對話紀錄,中風險,75,False,
+15,scam_2.jpg,gemini-3.5-flash-lite,3.557,Yes,Yes,Yes,交易對話紀錄,高風險,98,False,
+16,scam_3.jpg,none,30.634,No,No,No,系統異常,系統異常,0,False,"[gemini-3.5-flash-lite] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp; [gemini-3.5-flash] 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu; [gemini-3.5-pro] 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.5-pro is not ; [gemini-2.0-flash] 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-"
+17,talk1-1.webp,gemini-3.5-flash-lite,7.31,Yes,Yes,Yes,混合截圖,中風險,85,False,
+18,talk1-2.webp,gemini-3.5-flash-lite,7.315,Yes,Yes,Yes,交易對話紀錄,中風險,85,True,
+19,talk1-3.webp,gemini-3.5-flash-lite,6.922,Yes,Yes,Yes,交易對話紀錄,中風險,85,True,
+20,talk1-4.webp,gemini-3.5-flash-lite,7.312,Yes,Yes,Yes,交易對話紀錄,低風險,90,True,
+21,view.jpeg,gemini-3.5-flash-lite,9.251,Yes,Yes,No,無關圖片,無效樣本,100,False,
