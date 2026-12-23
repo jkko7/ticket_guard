@@ -1,6 +1,5 @@
 import streamlit as st
 from datetime import datetime
-from shared_store import save_order, load_order
 
 st.set_page_config(
     page_title="Ticket Guard | 賣方履約保證台",
@@ -124,49 +123,32 @@ def add_audit_log(action_text: str):
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     st.session_state.audit_logs.append(f"[{now_str}] {action_text}")
 
-# 1.5 自動讀取賣方點開的專屬邀請連結參數，並與全站共用暫存庫同步
+# 1.5 自動讀取賣方點開的專屬邀請連結參數（支援單向帶入訂單資訊）
 params = st.query_params
 if "order_id" in params:
     url_order_id = str(params.get("order_id", "")).strip()
-    if url_order_id:
-        cached = load_order(url_order_id)
-        if cached:
-            st.session_state.active_order = cached["order"]
-            st.session_state.order_status = cached["status"]
-            st.session_state.seller_deal_accepted = cached["seller_deal_accepted"]
-            if cached.get("seller_info"):
-                st.session_state.seller_info = cached["seller_info"]
-        elif st.session_state.active_order is None or st.session_state.active_order.get("order_id") != url_order_id:
-            try:
-                url_amount = int(str(params.get("amount", "0")).replace(",", ""))
-            except ValueError:
-                url_amount = 0
-            url_event = str(params.get("event", "二手票券履約交易"))
-            url_method = str(params.get("method", "官方系統取票序號 / 轉讓"))
+    if url_order_id and (st.session_state.active_order is None or st.session_state.active_order.get("order_id") != url_order_id):
+        try:
+            url_amount = int(str(params.get("amount", "0")).replace(",", ""))
+        except ValueError:
+            url_amount = 0
+        url_event = str(params.get("event", "二手票券履約交易"))
+        url_method = str(params.get("method", "官方系統取票序號 / 轉讓"))
 
-            new_order = {
-                "order_id": url_order_id,
-                "event_name": url_event,
-                "delivery_method": url_method,
-                "deadline": "24 小時內",
-                "amount": url_amount,
-                "seller_id": "@verified_seller",
-                "risk_level": "中風險",
-                "risk_score": 0,
-                "ai_note": "透過買方專屬履約邀請連結自動載入訂單。"
-            }
-            st.session_state.active_order = new_order
-            st.session_state.seller_deal_accepted = False
-            st.session_state.order_status = "AWAITING_PAYMENT"
-            save_order(url_order_id, new_order, "AWAITING_PAYMENT", accepted=False)
-            add_audit_log(f"賣方透過專屬邀請連結開啟託管單 {url_order_id}（金額 NT$ {url_amount:,}）。")
-elif st.session_state.active_order:
-    cached = load_order(st.session_state.active_order["order_id"])
-    if cached:
-        st.session_state.order_status = cached["status"]
-        st.session_state.seller_deal_accepted = cached["seller_deal_accepted"]
-        if cached.get("seller_info"):
-            st.session_state.seller_info = cached["seller_info"]
+        st.session_state.active_order = {
+            "order_id": url_order_id,
+            "event_name": url_event,
+            "delivery_method": url_method,
+            "deadline": "24 小時內",
+            "amount": url_amount,
+            "seller_id": "@verified_seller",
+            "risk_level": "中風險",
+            "risk_score": 0,
+            "ai_note": "透過買方專屬履約邀請連結自動載入訂單。"
+        }
+        st.session_state.seller_deal_accepted = False
+        st.session_state.order_status = "AWAITING_PAYMENT"
+        add_audit_log(f"賣方透過專屬邀請連結開啟託管單 {url_order_id}（金額 NT$ {url_amount:,}）。")
 
 # 2. 空狀態引導
 if st.session_state.active_order is None or st.session_state.order_status == "NONE":
@@ -287,8 +269,6 @@ with col_s2:
                 "bank": seller_bank,
                 "acc_last4": seller_acc[-4:] if len(seller_acc) >= 4 else seller_acc
             }
-            # 寫入全站共用暫存庫，讓買方端可跨裝置同步看到「已接單」
-            save_order(order["order_id"], order, st.session_state.order_status, accepted=True, seller_info=st.session_state.seller_info)
             add_audit_log(f"賣方已完成實名與收款帳戶核驗（{seller_bank} 末四碼 {st.session_state.seller_info['acc_last4']}），正式接單。")
             st.rerun()
 
@@ -325,7 +305,6 @@ with col_s2:
                             "proof_name": proof_name
                         }
                         st.session_state.order_status = "TICKET_DELIVERED"
-                        save_order(order["order_id"], order, "TICKET_DELIVERED", accepted=True, seller_info=s_info)
                         proof_log_str = f"並附帶憑證截圖（{proof_name}）" if proof_name else "（未附截圖）"
                         add_audit_log(f"賣方已於賣方保證台提交交付憑證（序號：{t_code}）{proof_log_str}，通知買方驗票。")
                         st.rerun()

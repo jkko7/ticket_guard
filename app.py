@@ -13,7 +13,6 @@ import re
 import uuid
 from urllib.parse import urlparse, quote
 from datetime import datetime, timedelta
-from shared_store import save_order, load_order
 
 # ==========================================
 # 1. 頁面基礎配置
@@ -431,15 +430,6 @@ if "audit_logs" not in st.session_state:
 if "ticket_delivery_data" not in st.session_state:
     st.session_state.ticket_delivery_data = {"code": "", "note": "", "proof_bytes": None, "proof_name": ""}
 
-# 跨裝置同步：每次畫面載入時檢查共用暫存庫的最新狀態
-if st.session_state.active_order:
-    latest = load_order(st.session_state.active_order["order_id"])
-    if latest:
-        st.session_state.seller_deal_accepted = latest["seller_deal_accepted"]
-        st.session_state.order_status = latest["status"]
-        if latest.get("seller_info"):
-            st.session_state.seller_info = latest["seller_info"]
-
 # ==========================================
 # 5. 雲端展示用：一鍵生成模擬測試截圖（無需外部圖檔）
 # ==========================================
@@ -717,8 +707,6 @@ def sync_ai_report_to_session(file_name: str, data: dict, target_status: str = "
         st.session_state.audit_logs.append(
             f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] 系統偵測到高風險異常特徵，自動產生 165 反詐騙存證紀錄。"
         )
-    # 寫入全站共用暫存庫，支援手機與電腦跨裝置同步
-    save_order(order_id, st.session_state.active_order, target_status, accepted=False)
     return order_id
 
 def generate_markdown_report(results_dict):
@@ -771,8 +759,6 @@ if st.session_state.active_order and st.session_state.order_status != "NONE":
         st.sidebar.error(f"單號 `{curr_order['order_id']}` 處於高風險/爭議存證狀態，請至「165 反詐騙存證中心」匯出資料。")
     elif curr_st == "COMPLETED":
         st.sidebar.success(f"單號 `{curr_order['order_id']}` 已驗票撥款結案。")
-    elif st.session_state.seller_deal_accepted:
-        st.sidebar.success(f"賣方已接單：`{curr_order['order_id']}`\n\n金額：NT$ {curr_order['amount']:,}")
     else:
         st.sidebar.info(f"進行中託管單：`{curr_order['order_id']}`\n\n金額：NT$ {curr_order['amount']:,}")
 
