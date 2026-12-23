@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 # ==========================================
 st.set_page_config(
     page_title="Ticket Guard | 票券防詐雷達",
-    page_icon="🛡️",
+    page_icon="T",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -32,13 +32,13 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
 
 .stApp {
-    background-color: #F4F7FB !important;
+    background-color: #F8FAFC !important;
     font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1E293B !important;
+    color: #0F172A !important;
 }
 
 header[data-testid="stHeader"] {
-    background-color: #F4F7FB !important;
+    background-color: #F8FAFC !important;
     border-bottom: 1px solid #E2E8F0 !important;
 }
 header[data-testid="stHeader"] * {
@@ -46,9 +46,9 @@ header[data-testid="stHeader"] * {
 }
 
 .block-container {
-    padding-top: 3.5rem !important;
+    padding-top: 2.8rem !important;
     padding-bottom: 3rem !important;
-    max-width: 1380px !important;
+    max-width: 1320px !important;
 }
 
 [data-testid="stSidebar"] {
@@ -59,26 +59,26 @@ header[data-testid="stHeader"] * {
     color: #1E293B !important;
 }
 [data-testid="stSidebarNav"] a {
-    border-radius: 10px !important;
+    border-radius: 6px !important;
     margin-bottom: 4px !important;
     padding: 0.45rem 0.75rem !important;
     font-weight: 500 !important;
 }
 [data-testid="stSidebarNav"] a:hover {
-    background-color: #EEF2FF !important;
-    color: #4F46E5 !important;
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
 }
 [data-testid="stSidebarNav"] a[aria-current="page"] {
     background-color: #EEF2FF !important;
-    color: #4F46E5 !important;
-    font-weight: 700 !important;
+    color: #4338CA !important;
+    font-weight: 600 !important;
 }
 [data-testid="stPageLink-NavLink"] {
-    border-radius: 10px !important;
+    border-radius: 6px !important;
     padding: 0.45rem 0.75rem !important;
 }
 [data-testid="stPageLink-NavLink"]:hover {
-    background-color: #EEF2FF !important;
+    background-color: #F1F5F9 !important;
 }
 [data-testid="stPageLink-NavLink"] p {
     color: #1E293B !important;
@@ -96,151 +96,137 @@ input, [data-baseweb="input"] > div {
 }
 
 .brand-header {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 20px;
-    padding: 1.5rem 2rem;
+    padding: 0.2rem 0 1.4rem 0;
+    border-bottom: 1px solid #E2E8F0;
     margin-bottom: 2rem;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.05);
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
-.brand-left {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-}
-.brand-logo {
-    width: 48px;
-    height: 48px;
-    background: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
-    color: #FFFFFF;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+.brand-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #4F46E5;
+    margin-bottom: 0.35rem;
 }
 .brand-title {
-    font-size: 1.45rem;
+    font-size: 1.85rem;
     font-weight: 700;
     color: #0F172A;
     letter-spacing: -0.025em;
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 .brand-subtitle {
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     color: #64748B;
-    margin: 0.25rem 0 0 0;
+    margin: 0.35rem 0 0 0;
 }
 .status-chip {
-    background: #EEF2FF;
-    color: #4338CA;
-    border: 1px solid #C7D2FE;
-    padding: 0.45rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.78rem;
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
 }
 .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     background-color: #10B981;
     border-radius: 50%;
     display: inline-block;
 }
 
 .eyebrow-label {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #4F46E5;
-    margin-bottom: 0.85rem;
+    color: #475569;
+    margin-bottom: 0.75rem;
 }
 
 .result-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.15rem;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
 }
-.accent-high { border-left: 5px solid #E11D48; }
-.accent-medium { border-left: 5px solid #F59E0B; }
-.accent-low { border-left: 5px solid #10B981; }
-.accent-invalid { border-left: 5px solid #64748B; }
+.accent-high { border-left: 4px solid #E11D48; }
+.accent-medium { border-left: 4px solid #D97706; }
+.accent-low { border-left: 4px solid #059669; }
+.accent-invalid { border-left: 4px solid #64748B; }
 
 .badge-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.32rem 0.9rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    border-radius: 9999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 6px;
 }
-.badge-high { background: #FFF1F2; color: #BE123C; }
-.badge-medium { background: #FFFBEB; color: #B45309; }
-.badge-low { background: #ECFDF5; color: #047857; }
-.badge-invalid { background: #F1F5F9; color: #475569; }
+.badge-high { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+.badge-medium { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.badge-low { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.badge-invalid { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
 
 .info-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.28rem 0.75rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    border-radius: 8px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    border-radius: 6px;
     background: #F8FAFC;
     color: #475569;
     border: 1px solid #E2E8F0;
-    margin-left: 0.45rem;
 }
 
 .reason-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.15rem;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
 }
 .reason-title {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 700;
     color: #0F172A;
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.6rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.55rem;
     border-bottom: 1px solid #F1F5F9;
 }
 .reason-row {
     display: flex;
     align-items: flex-start;
     gap: 0.65rem;
-    padding: 0.65rem 0.85rem;
-    margin-bottom: 0.55rem;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.5rem;
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    font-size: 0.9rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
     color: #1E293B;
     line-height: 1.6;
 }
 .reason-num {
-    background: #EEF2FF;
-    color: #4F46E5;
+    background: #E2E8F0;
+    color: #334155;
     font-weight: 700;
-    font-size: 0.78rem;
-    min-width: 22px;
-    height: 22px;
-    border-radius: 6px;
+    font-size: 0.74rem;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -250,43 +236,48 @@ input, [data-baseweb="input"] > div {
 .ocr-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.7rem;
-    margin-top: 0.75rem;
+    gap: 0.65rem;
+    margin-top: 0.6rem;
 }
 .ocr-item {
     background: #F8FAFC;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
     border: 1px solid #E2E8F0;
 }
 .ocr-key {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: #64748B;
     font-weight: 600;
     margin-bottom: 0.2rem;
 }
 .ocr-val {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #0F172A;
     font-weight: 600;
 }
 
 .escrow-box {
-    background: linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 100%);
-    border: 1px solid #C7D2FE;
-    border-radius: 16px;
-    padding: 1.35rem 1.5rem;
-    margin-bottom: 1.15rem;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid #4F46E5;
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1rem;
 }
 
 .stButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%) !important;
+    background-color: #0F172A !important;
     color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 12px !important;
-    padding: 0.65rem 1.2rem !important;
-    font-weight: 600 !important;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22) !important;
+    border: 1px solid #0F172A !important;
+    border-radius: 6px !important;
+    padding: 0.55rem 1.1rem !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+.stButton > button[kind="primary"]:hover {
+    background-color: #1E293B !important;
+    border-color: #1E293B !important;
 }
 .stButton > button[kind="primary"] p {
     color: #FFFFFF !important;
@@ -294,49 +285,49 @@ input, [data-baseweb="input"] > div {
 
 .stDownloadButton > button, .stButton > button[kind="secondary"] {
     background-color: #FFFFFF !important;
-    color: #1E293B !important;
+    color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
 }
 .stDownloadButton > button:hover, .stButton > button[kind="secondary"]:hover {
-    border-color: #4F46E5 !important;
-    color: #4F46E5 !important;
-    background-color: #EEF2FF !important;
+    border-color: #64748B !important;
+    background-color: #F8FAFC !important;
 }
 
 [data-testid="stFileUploader"] section {
     background-color: #FFFFFF !important;
-    border: 1.5px dashed #A5B4FC !important;
-    border-radius: 16px !important;
-    padding: 1.5rem !important;
+    border: 1px dashed #CBD5E1 !important;
+    border-radius: 8px !important;
+    padding: 1.4rem !important;
 }
 [data-testid="stFileUploader"] section * {
     color: #475569 !important;
 }
 [data-testid="stFileUploader"] button {
-    background-color: #EEF2FF !important;
-    color: #4F46E5 !important;
-    border: 1px solid #C7D2FE !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
 }
 
 button[data-baseweb="tab"] p {
     color: #475569 !important;
-    font-weight: 600 !important;
-    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    font-size: 0.9rem !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] p {
-    color: #4F46E5 !important;
+    color: #0F172A !important;
     font-weight: 700 !important;
 }
 
 .empty-placeholder {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 18px;
-    padding: 4rem 2rem;
+    border-radius: 10px;
+    padding: 3.5rem 2rem;
     text-align: center;
     color: #64748B;
 }
@@ -344,20 +335,21 @@ button[data-baseweb="tab"][aria-selected="true"] p {
 [data-testid="stExpander"] {
     background-color: #FFFFFF !important;
     border: 1px solid #E2E8F0 !important;
-    border-radius: 14px !important;
+    border-radius: 8px !important;
 }
 [data-testid="stExpander"] summary * {
     color: #1E293B !important;
     font-weight: 600 !important;
 }
-/* 1. 隱藏右上角 Fork、GitHub 圖示與三點選單（保留左上角 >> 側邊欄按鈕） */
+
+/* 隱藏右上角 Fork、GitHub 圖示與三點選單 */
 [data-testid="stToolbarActions"],
 [data-testid="stAppDeployButton"],
 #MainMenu {
     display: none !important;
 }
 
-/* 2. 隱藏右下角 Streamlit Cloud 平台浮動頭像與紅色王冠徽章 */
+/* 隱藏頁尾與平台浮動徽章 */
 [class^="viewerBadge_"],
 [class*="viewerBadge_"],
 footer {
@@ -374,10 +366,10 @@ def get_api_key() -> str:
     """優先從 Streamlit Cloud Secrets 讀取金鑰，本機環境則退回系統環境變數"""
     try:
         if "GEMINI_API_KEY" in st.secrets:
-            return st.secrets["GEMINI_API_KEY"]
+            return str(st.secrets["GEMINI_API_KEY"]).strip()
     except Exception:
         pass
-    return os.getenv("GEMINI_API_KEY", "")
+    return os.getenv("GEMINI_API_KEY", "").strip()
 
 def check_rate_limit(cooldown_seconds: int = 10) -> bool:
     """雲端公開展示防刷機制：限制單一連線每 N 秒最多呼叫一次 API"""
@@ -387,7 +379,7 @@ def check_rate_limit(cooldown_seconds: int = 10) -> bool:
     elapsed = time.time() - st.session_state.last_request_time
     if elapsed < cooldown_seconds:
         remaining = int(cooldown_seconds - elapsed) + 1
-        st.warning(f"⏳ 雲端展示流量保護啟動中，請等待 {remaining} 秒後再進行下一次鑑識。")
+        st.warning(f"雲端展示流量保護啟動中，請等待 {remaining} 秒後再進行下一次鑑識。")
         return False
     
     st.session_state.last_request_time = time.time()
@@ -395,7 +387,7 @@ def check_rate_limit(cooldown_seconds: int = 10) -> bool:
 
 API_KEY = get_api_key()
 if not API_KEY:
-    st.error("⚠️ 尚未設定 `GEMINI_API_KEY`！請於本機建立 `.streamlit/secrets.toml` 或至 Streamlit Cloud 後台 Secrets 設定金鑰。")
+    st.error("尚未設定 GEMINI_API_KEY！請於本機建立 .streamlit/secrets.toml 或至 Streamlit Cloud 後台 Secrets 設定金鑰。")
     st.stop()
 
 client = genai.Client(api_key=API_KEY)
@@ -406,7 +398,7 @@ client = genai.Client(api_key=API_KEY)
 if "analysis_results" not in st.session_state:
     st.session_state.analysis_results = {}
 if "demo_samples" not in st.session_state:
-    st.session_state.demo_samples = []  # 存放內建一鍵展示測試圖片
+    st.session_state.demo_samples = []
 if "show_escrow_target" not in st.session_state:
     st.session_state.show_escrow_target = None
 if "active_order" not in st.session_state:
@@ -424,12 +416,10 @@ if "ticket_delivery_data" not in st.session_state:
 # 5. 雲端展示用：一鍵生成模擬測試截圖（無需外部圖檔）
 # ==========================================
 def create_demo_sample(sample_type: str):
-    """動態繪製清晰英文/數字模擬截圖（避免 Linux 雲端容器缺少中文字型亂碼）"""
     img = Image.new("RGB", (760, 480), color=(255, 255, 255))
     draw = ImageDraw.Draw(img)
 
     if sample_type == "high_risk":
-        # 模擬釣魚賣貨便連結 + 催促無卡存款對話
         draw.rectangle([0, 0, 760, 64], fill=(30, 41, 59))
         draw.text((24, 22), "LINE Chat - Ticket Seller (@fast_tix_2026)", fill=(255, 255, 255))
         draw.rectangle([28, 95, 560, 175], fill=(241, 245, 249), outline=(203, 213, 225))
@@ -444,7 +434,6 @@ def create_demo_sample(sample_type: str):
         draw.text((44, 430), "Seller: No face-to-face! ATM cardless deposit only right now.", fill=(190, 18, 60))
         fname = "Demo_高風險釣魚話術與假賣貨便.png"
     else:
-        # 模擬正規 tixCraft 訂單與面交驗票對話
         draw.rectangle([0, 0, 760, 64], fill=(37, 99, 235))
         draw.text((24, 22), "tixCraft Official Order Detail - #202612208891", fill=(255, 255, 255))
         draw.rectangle([28, 90, 732, 285], fill=(248, 250, 252), outline=(203, 213, 225))
@@ -472,7 +461,7 @@ class TicketMetadata(BaseModel):
     price_and_qty: str = Field(description="萃取出的票價、張數與總金額（若無則填 '無'）")
     extracted_total_price: int = Field(description="從對話或憑證中萃取出的交易總金額純數字（如 4800，若無標示填 0）")
     extracted_qty: int = Field(description="萃取出的票券張數純數字（如 2，若無標示填 1）")
-    math_and_layout_check: str = Field(description="版面字體與金額算式邏輯核對結果（例如：'✅ 金額邏輯吻合、版面正常' 或 '❌ 發現字體粗細異常/金額不符'）")
+    math_and_layout_check: str = Field(description="版面字體與金額算式邏輯核對結果（例如：'金額邏輯吻合、版面正常' 或 '發現字體粗細異常/金額不符'）")
 
 class FraudAnalysisReport(BaseModel):
     is_valid_domain: bool = Field(description="此圖片是否屬於『二手票券/代購交易對話』或『購票訂單憑證』？若為動漫圖、風景照、生活照等無關圖片，必須填 false")
@@ -570,14 +559,14 @@ def apply_phishing_url_rules(parsed_json: dict) -> dict:
             parsed_json["is_escrow_eligible"] = False
             parsed_json["score_payment_risk"] = max(int(parsed_json.get("score_payment_risk", 0)), 96)
             parsed_json["score_rhetoric_trap"] = max(int(parsed_json.get("score_rhetoric_trap", 0)), 88)
-            msg = f"🚨 [規則庫網域攔截] 偵測到偽冒官方品牌的釣魚網址（{raw_url}），網域「{host}」非官方正版白名單！"
+            msg = f"[規則庫網域攔截] 偵測到偽冒官方品牌的釣魚網址（{raw_url}），網域「{host}」非官方正版白名單。"
             if msg not in rule_hits:
                 rule_hits.append(msg)
         elif any(host == sh or host.endswith(f".{sh}") for sh in shortener_domains):
             if parsed_json.get("risk_level") == "低風險":
                 parsed_json["risk_level"] = "中風險"
             parsed_json["score_payment_risk"] = max(int(parsed_json.get("score_payment_risk", 0)), 75)
-            msg = f"⚠️ [規則庫短網址預警] 對話包含隱藏真實網域的短網址（{raw_url}），慎防跳轉至假賣貨便或釣魚頁面！"
+            msg = f"[規則庫短網址預警] 對話包含隱藏真實網域的短網址（{raw_url}），慎防跳轉至假賣貨便或釣魚頁面。"
             if msg not in rule_hits:
                 rule_hits.append(msg)
 
@@ -705,7 +694,7 @@ def sync_ai_report_to_session(file_name: str, data: dict, target_status: str = "
 def generate_markdown_report(results_dict):
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     lines = [
-        "# 🛡️ Ticket Guard 二手票券防詐 AI 鑑識報告書",
+        "# Ticket Guard 二手票券防詐 AI 鑑識報告書",
         f"- **報告生成時間**：{now_str}",
         f"- **本次檢測樣本總數**：{len(results_dict)} 件",
         "- **鑑識引擎版本**：Ticket Guard Multi-Modal + URL Rule Engine v2.8",
@@ -724,10 +713,10 @@ def generate_markdown_report(results_dict):
             lines.append(f"- **萃取網址與網域比對**：`{', '.join(urls)}`")
         if t_info.get("is_ticket_voucher"):
             lines.append(f"- **售票憑證拆解**：系統 `{t_info.get('platform_name')}` ｜ 場次 `{t_info.get('event_and_seat')}` ｜ 票價 `{t_info.get('price_and_qty')}` ｜ 核對結果：{t_info.get('math_and_layout_check')}")
-        lines.append("\n### 🔍 分析特徵與判定理由")
+        lines.append("\n### 分析特徵與判定理由")
         for sig in d.get("detected_signals", []):
             lines.append(f"1. {sig}")
-        lines.append("\n### 💡 專家安全處置建議")
+        lines.append("\n### 安全處置建議")
         lines.append(f"> {d.get('action_advice')}\n")
         lines.append("---\n")
     return "\n".join(lines)
@@ -738,37 +727,38 @@ def reset_dialog_state():
 # ==========================================
 # 9. 側邊欄標準動線導航
 # ==========================================
-st.sidebar.markdown("<div style='font-size: 0.75rem; font-weight: 700; color: #64748B; letter-spacing: 0.08em; margin-bottom: 0.75rem;'>TICKET GUARD FLOW</div>", unsafe_allow_html=True)
-st.sidebar.page_link("app.py", label="1. 買方防詐雷達", icon="🛡️")
-st.sidebar.page_link("pages/1_escrow_orders.py", label="2. 買方安全履約信託", icon="📦")
-st.sidebar.page_link("pages/2_seller_portal.py", label="3. 賣方履約確認台", icon="🤝")
-st.sidebar.page_link("pages/3_anti_fraud_165.py", label="4. 165 反詐騙存證中心", icon="🚨")
+st.sidebar.markdown("<div style='font-size: 0.72rem; font-weight: 700; color: #64748B; letter-spacing: 0.1em; margin-bottom: 0.75rem;'>TICKET GUARD FLOW</div>", unsafe_allow_html=True)
+st.sidebar.page_link("app.py", label="1. 買方防詐雷達")
+st.sidebar.page_link("pages/1_escrow_orders.py", label="2. 買方安全履約信託")
+st.sidebar.page_link("pages/2_seller_portal.py", label="3. 賣方履約確認台")
+st.sidebar.page_link("pages/3_anti_fraud_165.py", label="4. 165 反詐騙存證中心")
 
 if st.session_state.active_order and st.session_state.order_status != "NONE":
     curr_order = st.session_state.active_order
     curr_st = st.session_state.order_status
     st.sidebar.markdown("---")
     if curr_st == "DISPUTED":
-        st.sidebar.error(f"🚨 單號 `{curr_order['order_id']}` 處於高風險/爭議存證狀態，請至「165 反詐騙存證中心」匯出資料。")
+        st.sidebar.error(f"單號 `{curr_order['order_id']}` 處於高風險/爭議存證狀態，請至「165 反詐騙存證中心」匯出資料。")
     elif curr_st == "COMPLETED":
-        st.sidebar.success(f"🔵 單號 `{curr_order['order_id']}` 已驗票撥款結案。")
+        st.sidebar.success(f"單號 `{curr_order['order_id']}` 已驗票撥款結案。")
     else:
-        st.sidebar.info(f"🟢 進行中託管單：`{curr_order['order_id']}`\n\n金額：NT$ {curr_order['amount']:,}")
+        st.sidebar.info(f"進行中託管單：`{curr_order['order_id']}`\n\n金額：NT$ {curr_order['amount']:,}")
+
+st.sidebar.markdown("---")
+st.sidebar.caption("展示環境：履約託管與金流狀態為模擬流程，重新整理頁面可重置。")
 
 # ==========================================
 # 10. 頂部極簡品牌列
 # ==========================================
 st.markdown("""
 <div class="brand-header">
-<div class="brand-left">
-<div class="brand-logo">🛡️</div>
 <div>
-<div class="brand-title">Ticket Guard</div>
-<div class="brand-subtitle">多模態 AI 票券防詐鑑識（含釣魚網域規則庫與溢價偵測）與安全履約託管平台</div>
-</div>
+<div class="brand-eyebrow">TICKET GUARD · V2.8</div>
+<h1 class="brand-title">Ticket Guard</h1>
+<p class="brand-subtitle">票券交易風險鑑識（含釣魚網域規則庫與溢價偵測）與模擬履約託管系統</p>
 </div>
 <div class="status-chip">
-<span class="status-dot"></span> AI + Rule Engine v2.8
+<span class="status-dot"></span> AI + Rule Engine
 </div>
 </div>
 """, unsafe_allow_html=True)
@@ -779,7 +769,7 @@ st.markdown("""
 col_left, col_right = st.columns([1, 1.25], gap="large")
 
 with col_left:
-    st.markdown('<div class="eyebrow-label">01 / UPLOAD EVIDENCE · 上傳檢測截圖</div>', unsafe_allow_html=True)
+    st.markdown('<div class="eyebrow-label">01 / Upload Evidence · 上傳檢測截圖</div>', unsafe_allow_html=True)
     uploaded_files = st.file_uploader(
         "拖曳或點擊上傳對話紀錄、網頁訂單截圖或實體票券照片", 
         type=["jpg", "jpeg", "png", "webp"],
@@ -787,16 +777,15 @@ with col_left:
         label_visibility="collapsed"
     )
 
-    # 雲端試用者一鍵載入內建測試樣本
-    st.markdown("<div style='font-size: 0.8rem; color: #64748B; margin: 0.45rem 0 0.35rem 0;'>🧪 手邊沒有截圖？一鍵載入雲端展示測試案例：</div>", unsafe_allow_html=True)
+    st.markdown("<div style='font-size: 0.8rem; color: #64748B; margin: 0.5rem 0 0.35rem 0;'>手邊沒有截圖？一鍵載入展示測試案例：</div>", unsafe_allow_html=True)
     demo_c1, demo_c2, demo_c3 = st.columns([1.2, 1.2, 0.8])
     with demo_c1:
-        if st.button("🚨 載入詐騙範例", use_container_width=True):
+        if st.button("載入詐騙範例", use_container_width=True):
             st.session_state.demo_samples = [create_demo_sample("high_risk")]
             st.session_state.analysis_results = {}
             st.rerun()
     with demo_c2:
-        if st.button("✅ 載入正常範例", use_container_width=True):
+        if st.button("載入正常範例", use_container_width=True):
             st.session_state.demo_samples = [create_demo_sample("low_risk")]
             st.session_state.analysis_results = {}
             st.rerun()
@@ -806,7 +795,6 @@ with col_left:
             st.session_state.analysis_results = {}
             st.rerun()
 
-    # 整合「手動上傳檔案」與「一鍵載入測試範例」
     active_items = []
     if uploaded_files:
         for f in uploaded_files:
@@ -824,8 +812,7 @@ with col_left:
                 st.image(img_preview, caption=item["name"], use_container_width=True)
         
         st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
-        if st.button("⚡ 執行智慧防詐鑑識", type="primary", use_container_width=True):
-            # 雲端公開展示冷卻時間檢查（10 秒冷卻）
+        if st.button("執行智慧防詐鑑識", type="primary", use_container_width=True):
             if not check_rate_limit(cooldown_seconds=10):
                 st.stop()
 
@@ -863,13 +850,13 @@ with col_left:
             
         if st.session_state.analysis_results:
             st.markdown("<div style='height: 20px;'></div>", unsafe_allow_html=True)
-            st.markdown('<div class="eyebrow-label">02 / EXPORT REPORT · 匯出鑑識存證</div>', unsafe_allow_html=True)
+            st.markdown('<div class="eyebrow-label">02 / Export Report · 匯出鑑識存證</div>', unsafe_allow_html=True)
             dl_col1, dl_col2 = st.columns(2)
             
             with dl_col1:
                 report_md = generate_markdown_report(st.session_state.analysis_results)
                 st.download_button(
-                    label="📄 下載防詐報告書 (.md)",
+                    label="下載防詐報告書 (.md)",
                     data=report_md.encode("utf-8"),
                     file_name=f"TicketGuard_鑑識報告書_{datetime.now().strftime('%Y%m%d')}.md",
                     mime="text/markdown",
@@ -895,7 +882,7 @@ with col_left:
                 df_export = pd.DataFrame(export_rows)
                 csv_bytes = df_export.to_csv(index=False).encode("utf-8-sig")
                 st.download_button(
-                    label="📊 匯出結構化數據 (.csv)",
+                    label="匯出結構化數據 (.csv)",
                     data=csv_bytes,
                     file_name=f"TicketGuard_檢測數據_{datetime.now().strftime('%Y%m%d')}.csv",
                     mime="text/csv",
@@ -904,9 +891,8 @@ with col_left:
     else:
         st.markdown("""
 <div class="empty-placeholder">
-<div style="font-size: 2rem; margin-bottom: 0.75rem; opacity: 0.85;">🖼️</div>
-<div style="font-weight: 600; font-size: 0.98rem; color: #0F172A;">尚未上傳檢測圖片</div>
-<div style="font-size: 0.84rem; color: #64748B; margin-top: 0.35rem; line-height: 1.5;">
+<div style="font-weight: 600; font-size: 0.96rem; color: #0F172A;">尚未上傳檢測圖片</div>
+<div style="font-size: 0.84rem; color: #64748B; margin-top: 0.4rem; line-height: 1.6;">
 支援 LINE / IG 私訊對話截圖（自動比對釣魚網址）、拓元 / KKTIX 訂單畫面或實體票券照片，亦可點擊上方「一鍵載入展示測試案例」體驗
 </div>
 </div>
@@ -915,7 +901,7 @@ with col_left:
         st.session_state.show_escrow_target = None
 
 with col_right:
-    st.markdown('<div class="eyebrow-label">03 / ANALYSIS & EVIDENCE · 分析結果與判定理由</div>', unsafe_allow_html=True)
+    st.markdown('<div class="eyebrow-label">03 / Analysis & Evidence · 分析結果與判定理由</div>', unsafe_allow_html=True)
     
     if st.session_state.analysis_results and active_items:
         tab_titles = [f"{item['name']}" for item in active_items if item["name"] in st.session_state.analysis_results]
@@ -977,14 +963,13 @@ with col_right:
                     }
                     curr = style_map.get(risk, style_map["中風險"])
                     rule_badge_html = (
-                        '<span class="info-pill" style="background:#FFF1F2; color:#BE123C; border-color:#FECDD3;">🛡️ 規則庫網域攔截</span>'
+                        '<span class="info-pill" style="background:#FFF1F2; color:#BE123C; border-color:#FECDD3;">規則庫網域攔截</span>'
                         if rule_triggered else ""
                     )
 
-                    # 區塊一：分析結果
                     result_html = f"""
 <div class="result-card {curr['accent']}">
-<div style="font-size: 0.78rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.65rem;">📌 一、 系統分析結果</div>
+<div style="font-size: 0.74rem; font-weight: 700; color: #64748B; letter-spacing: 0.06em; margin-bottom: 0.65rem;">一、系統分析結果</div>
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
 <span class="badge-pill {curr['badge']}">{risk}</span>
 <span class="info-pill">{category}</span>
@@ -992,48 +977,61 @@ with col_right:
 <span class="info-pill">耗時 {latency}s</span>
 {rule_badge_html}
 </div>
-<div style="font-weight: 700; font-size: 1.15rem; color: #0F172A; margin-top: 0.9rem;">{curr['title']}</div>
-<div style="font-size: 0.9rem; color: #475569; margin-top: 0.35rem; line-height: 1.6;">{curr['desc']}</div>
+<div style="font-weight: 700; font-size: 1.12rem; color: #0F172A; margin-top: 0.85rem;">{curr['title']}</div>
+<div style="font-size: 0.88rem; color: #475569; margin-top: 0.3rem; line-height: 1.6;">{curr['desc']}</div>
 </div>
 """
                     st.markdown(result_html, unsafe_allow_html=True)
 
-                    # 區塊二：分析特徵與判定理由 + 防詐照妖鏡反制話術
+                    if is_valid_domain:
+                        st.markdown("<div style='font-size:0.78rem; font-weight:700; color:#475569; margin: 0.2rem 0 0.45rem 0;'>三維風險指標拆解</div>", unsafe_allow_html=True)
+                        c_s1, c_s2, c_s3 = st.columns(3)
+                        with c_s1:
+                            s1 = int(data.get("score_rhetoric_trap", 0))
+                            st.metric("話術誘導風險", f"{s1} / 100")
+                            st.progress(min(s1, 100) / 100)
+                        with c_s2:
+                            s2 = int(data.get("score_voucher_fake", 0))
+                            st.metric("憑證造假風險", f"{s2} / 100")
+                            st.progress(min(s2, 100) / 100)
+                        with c_s3:
+                            s3 = int(data.get("score_payment_risk", 0))
+                            st.metric("金流異常風險", f"{s3} / 100")
+                            st.progress(min(s3, 100) / 100)
+                        st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
                     reasons_rows_html = ""
                     for r_idx, r_text in enumerate(reasons, 1):
                         reasons_rows_html += f'<div class="reason-row"><div class="reason-num">{r_idx}</div><div>{r_text}</div></div>'
 
                     reason_card_html = f"""
 <div class="reason-card">
-<div class="reason-title">🔍 二、 分析特徵與判定理由（系統鑑識依據）</div>
+<div class="reason-title">二、分析特徵與判定理由</div>
 {reasons_rows_html}
-<div style="margin-top: 0.9rem; padding: 0.85rem 1rem; background: #EFF6FF; border-left: 4px solid #3B82F6; border-radius: 8px; font-size: 0.88rem; color: #1E3A8A; line-height: 1.6;">
-<b>💡 處置建議：</b>{action}
+<div style="margin-top: 0.85rem; padding: 0.8rem 1rem; background: #F8FAFC; border-left: 3px solid #3B82F6; border-radius: 4px; font-size: 0.88rem; color: #1E293B; line-height: 1.6;">
+<b>處置建議：</b>{action}
 </div>
 </div>
 """
                     st.markdown(reason_card_html, unsafe_allow_html=True)
 
-                    # 反制 / 索證話術一鍵複製框
                     if is_valid_domain and counter_script and counter_script != "無":
-                        with st.expander("💬 「防詐照妖鏡」賣家反制 / 索證話術（點擊右上角圖示一鍵複製）", expanded=(risk in ["高風險", "中風險"])):
-                            st.caption("不知道怎麼開口跟賣家確認真偽？直接複製下方話術回覆對方，測試賣家是否敢配合驗證：")
+                        with st.expander("賣家反制 / 索證話術（點擊右上角圖示一鍵複製）", expanded=(risk in ["高風險", "中風險"])):
+                            st.caption("可直接複製下方話術回覆賣家，測試對方是否願意配合驗證：")
                             st.code(counter_script, language="markdown")
 
-                    # 若有擷取到網址，顯示網域規則庫比對明細
                     if extracted_urls and is_valid_domain:
                         urls_str = " 、 ".join([f"<code>{u}</code>" for u in extracted_urls])
                         st.markdown(f"""
-<div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0.9rem 1.2rem; margin-bottom: 1.15rem; font-size: 0.86rem; color: #334155;">
-🔗 <b>網域規則庫比對明細：</b>共偵測到 {len(extracted_urls)} 組連結（{urls_str}），已完成官方白名單交叉核驗。
+<div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 0.85rem 1.1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #334155;">
+<b>網域規則庫比對明細：</b>共偵測到 {len(extracted_urls)} 組連結（{urls_str}），已完成官方白名單交叉核驗。
 </div>
 """, unsafe_allow_html=True)
 
-                    # 區塊三：購票憑證萃取 + 原價溢價率 / 異常低價陷阱自動比對
                     if is_voucher:
                         voucher_html = f"""
 <div class="reason-card">
-<div class="reason-title">🎫 三、 購票憑證結構化萃取與價格合理性試算</div>
+<div class="reason-title">三、購票憑證結構化萃取與價格合理性試算</div>
 <div class="ocr-grid">
 <div class="ocr-item">
 <div class="ocr-key">售票系統</div>
@@ -1056,10 +1054,9 @@ with col_right:
 """
                         st.markdown(voucher_html, unsafe_allow_html=True)
 
-                        # 互動式票面原價溢價 / 異常低價檢測器
                         detected_total = parse_amount_from_str(t_info.get("price_and_qty", ""), t_info.get("extracted_total_price", 0))
                         detected_qty = max(1, int(t_info.get("extracted_qty", 1)))
-                        with st.expander("💰 票價溢價率 / 異常低價詐騙檢測器（輸入官方原價試算）", expanded=True):
+                        with st.expander("票價溢價率 / 異常低價檢測器（輸入官方原價試算）", expanded=True):
                             p_col1, p_col2 = st.columns([1.2, 1.8])
                             with p_col1:
                                 orig_unit_price = st.number_input(
@@ -1074,48 +1071,47 @@ with col_right:
                                 diff_ratio = ((detected_total - official_total) / official_total) * 100
                                 if diff_ratio <= -30:
                                     st.markdown(f"""
-<div style="background:#FFF1F2; border:1px solid #FECDD3; border-radius:10px; padding:0.75rem 1rem; color:#BE123C; font-size:0.86rem;">
-🚨 <b>異常低價釣魚警報（折價 {abs(diff_ratio):.1f}%）</b>：賣家開價 NT$ {detected_total:,} 遠低於官方總原價 NT$ {official_total:,}，極高機率為「假低價真詐財」誘餌！
+<div style="background:#FFF1F2; border:1px solid #FECDD3; border-radius:6px; padding:0.75rem 1rem; color:#BE123C; font-size:0.86rem;">
+<b>異常低價釣魚警報（折價 {abs(diff_ratio):.1f}%）</b>：賣家開價 NT$ {detected_total:,} 遠低於官方總原價 NT$ {official_total:,}，極高機率為「假低價真詐財」誘餌。
 </div>
 """, unsafe_allow_html=True)
                                 elif diff_ratio >= 50:
                                     st.markdown(f"""
-<div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; padding:0.75rem 1rem; color:#B45309; font-size:0.86rem;">
-⚠️ <b>高溢價黃牛警示（溢價 +{diff_ratio:.1f}%）</b>：開價 NT$ {detected_total:,} 高出官方總原價 NT$ {official_total:,}，請注意《文創法》黃牛加價轉售風險並務必使用履約託管。
+<div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:6px; padding:0.75rem 1rem; color:#B45309; font-size:0.86rem;">
+<b>高溢價黃牛警示（溢價 +{diff_ratio:.1f}%）</b>：開價 NT$ {detected_total:,} 高出官方總原價 NT$ {official_total:,}，請注意《文創法》黃牛加價轉售風險並務必使用履約託管。
 </div>
 """, unsafe_allow_html=True)
                                 else:
                                     st.markdown(f"""
-<div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:0.75rem 1rem; color:#047857; font-size:0.86rem;">
-✅ <b>價格區間合理（差異 {diff_ratio:+.1f}%）</b>：交易總額 NT$ {detected_total:,} 與官方總原價 NT$ {official_total:,}（{detected_qty} 張）相符。
+<div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:6px; padding:0.75rem 1rem; color:#047857; font-size:0.86rem;">
+<b>價格區間合理（差異 {diff_ratio:+.1f}%）</b>：交易總額 NT$ {detected_total:,} 與官方總原價 NT$ {official_total:,}（{detected_qty} 張）相符。
 </div>
 """, unsafe_allow_html=True)
                     
-                    # 下一步行動分流閘門
                     if not is_valid_domain:
                         st.markdown("""
-<div style="background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 14px; padding: 1rem 1.25rem; color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">
-⚠️ <b>無效樣本攔截</b>：非票券交易相關截圖，系統已自動關閉履約託管功能。
+<div style="background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 8px; padding: 0.95rem 1.2rem; color: #475569; font-size: 0.88rem; margin-bottom: 1rem;">
+<b>無效樣本攔截</b>：非票券交易相關截圖，系統已自動關閉履約託管功能。
 </div>
 """, unsafe_allow_html=True)
                     elif not is_escrow_ok or risk == "高風險":
                         st.markdown("""
-<div style="background: #FFF1F2; border: 1px solid #FECDD3; border-radius: 14px; padding: 1rem 1.25rem; color: #BE123C; font-size: 0.88rem; margin-bottom: 0.8rem;">
-🚫 <b>高風險交易阻斷</b>：系統已鎖定託管申請，請勿向對方進行任何形式之轉帳或代碼繳費。
+<div style="background: #FFF1F2; border: 1px solid #FECDD3; border-radius: 8px; padding: 0.95rem 1.2rem; color: #BE123C; font-size: 0.88rem; margin-bottom: 0.8rem;">
+<b>高風險交易阻斷</b>：系統已鎖定託管申請，請勿向對方進行任何形式之轉帳或代碼繳費。
 </div>
 """, unsafe_allow_html=True)
-                        if st.button("🚨 前往 165 反詐騙自保中心匯出報案存證", key=f"btn_165_{fname}_{idx}", type="primary", use_container_width=True):
+                        if st.button("前往 165 反詐騙自保中心匯出報案存證", key=f"btn_165_{fname}_{idx}", type="primary", use_container_width=True):
                             sync_ai_report_to_session(fname, data, target_status="DISPUTED")
                             st.switch_page("pages/3_anti_fraud_165.py")
                     else:
                         st.markdown("""
 <div class="escrow-box">
-<div style="font-size: 0.95rem; font-weight: 700; color: #0F172A; margin-bottom: 0.25rem;">🛡️ 啟用第三方履約保證</div>
+<div style="font-size: 0.94rem; font-weight: 700; color: #0F172A; margin-bottom: 0.25rem;">啟用第三方履約保證</div>
 <div style="font-size: 0.85rem; color: #475569; margin-bottom: 0.9rem; line-height: 1.5;">
 避免私下先匯款風險。系統將自動帶入本張截圖解析的活動與金額，由綠界專戶暫扣款項，驗票無誤後才撥款。
 </div>
 """, unsafe_allow_html=True)
-                        if st.button("🔗 發起安全履約託管下單", key=f"btn_escrow_{fname}_{idx}", type="primary", use_container_width=True):
+                        if st.button("發起安全履約託管下單", key=f"btn_escrow_{fname}_{idx}", type="primary", use_container_width=True):
                             sync_ai_report_to_session(fname, data, target_status="AWAITING_PAYMENT")
                             st.session_state.show_escrow_target = fname
                             st.rerun()
@@ -1127,16 +1123,14 @@ with col_right:
     elif active_items:
         st.markdown("""
 <div class="empty-placeholder">
-<div style="font-size: 2rem; margin-bottom: 0.75rem;">⚡</div>
-<div style="font-weight: 600; font-size: 0.98rem; color: #0F172A;">樣本已就緒</div>
+<div style="font-weight: 600; font-size: 0.96rem; color: #0F172A;">樣本已就緒</div>
 <div style="font-size: 0.84rem; color: #64748B; margin-top: 0.35rem;">點擊左側「執行智慧防詐鑑識」開始分析</div>
 </div>
 """, unsafe_allow_html=True)
     else:
         st.markdown("""
 <div class="empty-placeholder">
-<div style="font-size: 2rem; margin-bottom: 0.75rem; opacity: 0.85;">📊</div>
-<div style="font-weight: 600; font-size: 0.98rem; color: #0F172A;">等待檢測數據</div>
+<div style="font-weight: 600; font-size: 0.96rem; color: #0F172A;">等待檢測數據</div>
 <div style="font-size: 0.84rem; color: #64748B; margin-top: 0.35rem;">上傳截圖並完成分析後，系統分析結果與判定理由將顯示於此</div>
 </div>
 """, unsafe_allow_html=True)
@@ -1150,7 +1144,7 @@ current_uploaded_names = [item["name"] for item in active_items]
 if target_file and (target_file in st.session_state.analysis_results) and (target_file in current_uploaded_names) and st.session_state.active_order:
     curr_order = st.session_state.active_order
     try:
-        @st.dialog("🛡️ 安全履約交易邀請已建立", on_dismiss=reset_dialog_state)
+        @st.dialog("安全履約交易邀請已建立", on_dismiss=reset_dialog_state)
         def render_escrow_dialog():
             st.markdown(f"**檢測來源**：`{target_file}` ｜ **託管單號**：`{curr_order['order_id']}`")
             st.info("複製以下邀請訊息傳送給賣方。正常賣家多願意配合履約保障；若對方藉故拒絕第三方暫扣，即為高機率詐騙。")
@@ -1166,21 +1160,21 @@ if target_file and (target_file in st.session_state.analysis_results) and (targe
                 st.markdown("**履約機構**：綠界科技 ECPay 專戶")
             with c2:
                 st.markdown("**服務費率**：2.5% (買方全額吸收)")
-                st.markdown("**目前狀態**：🟡 待賣方核驗接單")
+                st.markdown("**目前狀態**：待賣方核驗接單")
             
             st.markdown("---")
             col_go1, col_go2 = st.columns(2)
             with col_go1:
-                if st.button("🤝 前往賣方確認台核驗接單", type="primary", use_container_width=True):
+                if st.button("前往賣方確認台核驗接單", type="primary", use_container_width=True):
                     st.session_state.show_escrow_target = None
                     st.switch_page("pages/2_seller_portal.py")
             with col_go2:
-                if st.button("📦 查看買方託管專區狀態", use_container_width=True):
+                if st.button("查看買方託管專區狀態", use_container_width=True):
                     st.session_state.show_escrow_target = None
                     st.switch_page("pages/1_escrow_orders.py")
         render_escrow_dialog()
     except TypeError:
-        @st.dialog("🛡️ 安全履約交易邀請已建立")
+        @st.dialog("安全履約交易邀請已建立")
         def render_escrow_dialog_compat():
             st.markdown(f"**檢測來源**：`{target_file}` ｜ **託管單號**：`{curr_order['order_id']}`")
             invite_message = (
@@ -1188,7 +1182,7 @@ if target_file and (target_file in st.session_state.analysis_results) and (targe
                 f"款項 NT$ {curr_order['amount']:,} 會由綠界第三方專戶暫扣，待取票驗證無誤後系統撥款，手續費由我負擔，請點擊確認！"
             )
             st.code(invite_message, language="markdown")
-            if st.button("🤝 前往賣方確認台核驗接單", type="primary", use_container_width=True):
+            if st.button("前往賣方確認台核驗接單", type="primary", use_container_width=True):
                 st.session_state.show_escrow_target = None
                 st.switch_page("pages/2_seller_portal.py")
         render_escrow_dialog_compat()
