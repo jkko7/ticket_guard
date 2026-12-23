@@ -24,8 +24,13 @@ st.markdown("""
     color: #ffffff !important;
     margin-bottom: 1.5rem;
 }
-.seller-banner h2, .seller-banner p, .seller-banner div {
+.seller-banner h2,
+.stMarkdown .seller-banner p,
+.seller-banner div {
     color: #ffffff !important;
+}
+.stMarkdown .seller-banner p {
+    color: #cbd5e1 !important;
 }
 
 .saas-card {
