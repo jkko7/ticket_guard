@@ -82,6 +82,26 @@ input, [data-baseweb="input"] > div {
     border-color: #CBD5E1 !important;
 }
 
+/* 頂部品牌列：深石板藍底，拉開視覺重心 */
+.brand-header {
+    background-color: #0F172A !important;
+    border-radius: 10px !important;
+    padding: 1.5rem 2rem !important;
+    margin-bottom: 1.8rem !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+    border-left: 5px solid #4F46E5 !important;
+}
+.brand-eyebrow {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    color: #818CF8 !important;
+    margin-bottom: 0.3rem !important;
+}
 .brand-header h1,
 .brand-title {
     font-size: 1.75rem !important;
@@ -91,37 +111,22 @@ input, [data-baseweb="input"] > div {
     margin: 0 !important;
     line-height: 1.15 !important;
 }
-.brand-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: #818CF8;
-    margin-bottom: 0.3rem;
-}
-.brand-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    letter-spacing: -0.02em;
-    margin: 0;
-    line-height: 1.15;
-}
 .brand-subtitle {
-    font-size: 0.9rem;
-    color: #CBD5E1;
-    margin: 0.3rem 0 0 0;
+    font-size: 0.9rem !important;
+    color: #CBD5E1 !important;
+    margin: 0.3rem 0 0 0 !important;
 }
 .status-chip {
-    background: rgba(255, 255, 255, 0.08);
-    color: #E2E8F0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 0.35rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #E2E8F0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
 }
 .status-dot {
     width: 7px;
