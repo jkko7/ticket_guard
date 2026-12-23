@@ -350,6 +350,20 @@ button[data-baseweb="tab"][aria-selected="true"] p {
     color: #1E293B !important;
     font-weight: 600 !important;
 }
+/* 1. 隱藏右上角 Fork、GitHub 圖示與三點選單（保留左上角 >> 側邊欄按鈕） */
+[data-testid="stToolbarActions"],
+[data-testid="stAppDeployButton"],
+#MainMenu {
+    display: none !important;
+}
+
+/* 2. 隱藏右下角 Streamlit Cloud 平台浮動頭像與紅色王冠徽章 */
+[class^="viewerBadge_"],
+[class*="viewerBadge_"],
+footer {
+    display: none !important;
+    visibility: hidden !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
