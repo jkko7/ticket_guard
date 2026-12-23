@@ -82,18 +82,14 @@ input, [data-baseweb="input"] > div {
     border-color: #CBD5E1 !important;
 }
 
-/* 頂部品牌列：深石板藍底，拉開視覺重心 */
-.brand-header {
-    background-color: #0F172A;
-    border-radius: 10px;
-    padding: 1.5rem 2rem;
-    margin-bottom: 1.8rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    border-left: 5px solid #4F46E5;
+.brand-header h1,
+.brand-title {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
 }
 .brand-eyebrow {
     font-size: 0.72rem;
