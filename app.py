@@ -11,7 +11,7 @@ import json
 import time
 import re
 import uuid
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 from datetime import datetime, timedelta
 
 # ==========================================
@@ -1154,22 +1154,30 @@ with col_right:
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 12. 安全履約交易邀請彈窗
+# 12. 安全履約交易邀請彈窗（含跨裝置賣方專屬接單連結）
 # ==========================================
 target_file = st.session_state.show_escrow_target
 current_uploaded_names = [item["name"] for item in active_items]
 
 if target_file and (target_file in st.session_state.analysis_results) and (target_file in current_uploaded_names) and st.session_state.active_order:
     curr_order = st.session_state.active_order
+    base_url = "https://ticketguard.streamlit.app/seller_portal"
+    seller_link = (
+        f"{base_url}?order_id={quote(curr_order['order_id'])}"
+        f"&amount={curr_order['amount']}"
+        f"&event={quote(curr_order['event_name'])}"
+        f"&method={quote(curr_order['delivery_method'])}"
+    )
+    invite_message = (
+        f"您好！為保障雙方票券交易安全，我已在 Ticket Guard 建立第三方履約託管訂單（單號：{curr_order['order_id']}）。\n"
+        f"款項 NT$ {curr_order['amount']:,} 會由綠界第三方專戶暫扣，待取票驗證無誤後系統撥款，手續費由我負擔。\n"
+        f"請點擊以下連結確認接單：\n{seller_link}"
+    )
     try:
         @st.dialog("安全履約交易邀請已建立", on_dismiss=reset_dialog_state)
         def render_escrow_dialog():
             st.markdown(f"**檢測來源**：`{target_file}` ｜ **託管單號**：`{curr_order['order_id']}`")
-            st.info("複製以下邀請訊息傳送給賣方。正常賣家多願意配合履約保障；若對方藉故拒絕第三方暫扣，即為高機率詐騙。")
-            invite_message = (
-                f"您好！為保障雙方票券交易安全，我已在 Ticket Guard 建立第三方履約託管訂單（單號：{curr_order['order_id']}）。"
-                f"款項 NT$ {curr_order['amount']:,} 會由綠界第三方專戶暫扣，待取票驗證無誤後系統撥款，手續費由我負擔，請點擊確認！"
-            )
+            st.info("複製以下邀請訊息傳送給賣方。對方點擊連結後即可跨裝置開啟該筆訂單並核驗接單。")
             st.code(invite_message, language="markdown")
             
             c1, c2 = st.columns(2)
@@ -1195,10 +1203,6 @@ if target_file and (target_file in st.session_state.analysis_results) and (targe
         @st.dialog("安全履約交易邀請已建立")
         def render_escrow_dialog_compat():
             st.markdown(f"**檢測來源**：`{target_file}` ｜ **託管單號**：`{curr_order['order_id']}`")
-            invite_message = (
-                f"您好！為保障雙方票券交易安全，我已在 Ticket Guard 建立第三方履約託管訂單（單號：{curr_order['order_id']}）。"
-                f"款項 NT$ {curr_order['amount']:,} 會由綠界第三方專戶暫扣，待取票驗證無誤後系統撥款，手續費由我負擔，請點擊確認！"
-            )
             st.code(invite_message, language="markdown")
             if st.button("前往賣方確認台核驗接單", type="primary", use_container_width=True):
                 st.session_state.show_escrow_target = None

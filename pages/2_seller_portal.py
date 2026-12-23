@@ -123,6 +123,33 @@ def add_audit_log(action_text: str):
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     st.session_state.audit_logs.append(f"[{now_str}] {action_text}")
 
+# 1.5 自動讀取賣方點開的專屬邀請連結參數（支援跨裝置開啟）
+params = st.query_params
+if "order_id" in params:
+    url_order_id = str(params.get("order_id", "")).strip()
+    if url_order_id and (st.session_state.active_order is None or st.session_state.active_order.get("order_id") != url_order_id):
+        try:
+            url_amount = int(str(params.get("amount", "0")).replace(",", ""))
+        except ValueError:
+            url_amount = 0
+        url_event = str(params.get("event", "二手票券履約交易"))
+        url_method = str(params.get("method", "官方系統取票序號 / 轉讓"))
+
+        st.session_state.active_order = {
+            "order_id": url_order_id,
+            "event_name": url_event,
+            "delivery_method": url_method,
+            "deadline": "24 小時內",
+            "amount": url_amount,
+            "seller_id": "@verified_seller",
+            "risk_level": "中風險",
+            "risk_score": 0,
+            "ai_note": "透過買方專屬履約邀請連結自動載入訂單。"
+        }
+        st.session_state.seller_deal_accepted = False
+        st.session_state.order_status = "AWAITING_PAYMENT"
+        add_audit_log(f"賣方透過專屬邀請連結開啟託管單 {url_order_id}（金額 NT$ {url_amount:,}）。")
+
 # 2. 空狀態引導
 if st.session_state.active_order is None or st.session_state.order_status == "NONE":
     st.markdown("""
@@ -133,7 +160,7 @@ if st.session_state.active_order is None or st.session_state.order_status == "NO
 <div style="background: white; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 3.5rem 1.5rem; text-align: center; color: #64748b; margin-bottom: 1.2rem;">
 <div style="font-size: 2.4rem; margin-bottom: 0.6rem;">📭</div>
 <div style="font-weight: 700; font-size: 1.1rem; color: #1e293b;">目前尚無待賣方確認的託管邀請</div>
-<div style="font-size: 0.92rem; color: #64748b; margin-top: 0.4rem;">請先於首頁「買方防詐雷達」完成截圖檢測並發起安全託管下單。</div>
+<div style="font-size: 0.92rem; color: #64748b; margin-top: 0.4rem;">請先於首頁「買方防詐雷達」完成截圖檢測並發起安全託管下單，或透過買方提供的專屬連結開啟。</div>
 </div>
 """, unsafe_allow_html=True)
     col_c1, col_c2, col_c3 = st.columns([1, 2, 1])
@@ -259,7 +286,6 @@ with col_s2:
             st.info("⏳ **您已成功接單！** 目前正等待買方於「買方安全履約信託專區」完成託管入金，待款項鎖定後即可在此提交取票序號與憑證。")
             st.page_link("pages/1_escrow_orders.py", label="👉 前往買方安全履約信託專區完成入金", icon="📦")
 
-        # 【功能 3】賣方交付序號 + 上傳釋出/取票畫面截圖憑證
         elif status == "FUNDS_LOCKED":
             st.success(f"💰 **買方已將 NT$ {order['amount']:,} 匯入綠界專戶並完成鎖定！** 請於 **{order['deadline']}** 前交付真實取票序號與畫面憑證。")
             with st.form("seller_deliver_ticket_form"):
